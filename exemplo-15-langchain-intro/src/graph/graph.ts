@@ -6,6 +6,7 @@ import { identifyIntent } from "./nodes/identifyIntentNode.ts";
 import { chatResponseNode } from "./nodes/chatResponseNode.ts";
 import { upperCaseNode } from "./nodes/upperCaseNode.ts";
 import { lowerCaseNode } from "./nodes/lowerCaseNode.ts";
+import { fallbackNode } from "./nodes/fallbackNode.ts";
 
 const graphState = z.object({
   messages: withLangGraph(z.custom<BaseMessage[]>(), MessagesZodMeta),
@@ -24,6 +25,7 @@ export function buildGraph() {
 
     .addNode("upperCase", upperCaseNode)
     .addNode("lowerCase", lowerCaseNode)
+    .addNode("fallback", fallbackNode)
     // .addNode("identifyIntent", (state: GraphState) => {
     //   return {
     //     ...state,
@@ -49,10 +51,13 @@ export function buildGraph() {
       {
         uppercase: "upperCase",
         lowercase: "lowerCase",
+        fallback: "fallback",
       },
     )
     .addEdge("upperCase", "chatResponse")
     .addEdge("lowerCase", "chatResponse")
+    .addEdge("fallback", "chatResponse")
+
     .addEdge("chatResponse", END);
 
   return workflow.compile();

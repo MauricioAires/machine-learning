@@ -43,3 +43,22 @@ test("command lower transforms message into lowercase", async () => {
   assert.equal(response.statusCode, 200);
   assert.equal(response.body, expected);
 });
+
+test("command upper transforms message into UNKNOWN", async () => {
+  const app = createServer();
+
+  const msg = "HEY THERE!";
+
+  const expected = "Unknown command. Try 'make this uppercase' or 'CONVERT TO LOWERCASE'";
+
+  const response = await app.inject({
+    method: "POST",
+    url: "/chat",
+    body: {
+      question: msg,
+    },
+  });
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body, expected);
+});
